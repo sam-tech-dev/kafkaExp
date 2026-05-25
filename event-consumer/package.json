@@ -1,0 +1,13 @@
+{
+  "name": "event-consumer",
+  "version": "1.0.0",
+  "description": "Kafka consumer — reads user events from the user-events topic",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "kafkajs": "^2.2.4"
+  }
+}

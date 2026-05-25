@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "Kafka Event Publisher",
+    "description": "API collection for the event-publisher service. Start the service with `npm start` inside event-publisher/ before using these requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Events",
+      "item": [
+        {
+          "name": "Publish single user event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/publish/user",
+              "host": ["{{base_url}}"],
+              "path": ["publish", "user"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user-1\",\n  \"action\": \"LOGIN\",\n  \"data\": { \"device\": \"mobile\" }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Publish batch of user events",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/publish/user",
+              "host": ["{{base_url}}"],
+              "path": ["publish", "user"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  { \"userId\": \"user-1\", \"action\": \"SIGNUP\",   \"data\": { \"email\": \"alice@example.com\" } },\n  { \"userId\": \"user-2\", \"action\": \"LOGIN\",    \"data\": { \"device\": \"desktop\" } },\n  { \"userId\": \"user-1\", \"action\": \"PURCHASE\", \"data\": { \"item\": \"Laptop\", \"price\": 1299 } }\n]",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Events",
+      "item": [
+        {
+          "name": "Publish single order event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/publish/order",
+              "host": ["{{base_url}}"],
+              "path": ["publish", "order"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ord-42\",\n  \"action\": \"ORDER_CREATED\",\n  \"data\": { \"item\": \"Headphones\", \"price\": 199 }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Publish batch of order events",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/publish/order",
+              "host": ["{{base_url}}"],
+              "path": ["publish", "order"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  { \"orderId\": \"ord-42\", \"action\": \"ORDER_CREATED\",  \"data\": { \"item\": \"Headphones\", \"price\": 199 } },\n  { \"orderId\": \"ord-42\", \"action\": \"ORDER_SHIPPED\",  \"data\": { \"carrier\": \"FedEx\" } },\n  { \"orderId\": \"ord-42\", \"action\": \"ORDER_DELIVERED\",\"data\": { \"deliveredAt\": \"2026-05-25\" } }\n]",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cross-topic Batch",
+      "item": [
+        {
+          "name": "sendBatch — both topics in one network call",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/publish/batch",
+              "host": ["{{base_url}}"],
+              "path": ["publish", "batch"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userEvents\": [\n    { \"userId\": \"user-3\", \"action\": \"LOGOUT\", \"data\": {} }\n  ],\n  \"orderEvents\": [\n    { \"orderId\": \"ord-99\", \"action\": \"ORDER_CREATED\", \"data\": { \"item\": \"Keyboard\", \"price\": 89 } },\n    { \"orderId\": \"ord-99\", \"action\": \"ORDER_SHIPPED\", \"data\": { \"carrier\": \"UPS\" } }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
